@@ -112,6 +112,14 @@ export default function AdminPage() {
               : `${submissions.length} submission${submissions.length === 1 ? "" : "s"}`}
           </p>
         </div>
+        <div className="flex flex-none items-center gap-2">
+        <a
+          href="/api/admin/attendees"
+          className="flex-none rounded-full px-4 py-2 text-[0.85rem] font-bold text-white"
+          style={{ background: "linear-gradient(135deg,#2f6bf2 0%,#3f7bef 100%)" }}
+        >
+          Download attendee emails (CSV)
+        </a>
         <button
           type="button"
           onClick={signOut}
@@ -119,6 +127,7 @@ export default function AdminPage() {
         >
           Sign out
         </button>
+        </div>
       </div>
       <div className="flex flex-col gap-3">
         {submissions.map((s) => (
