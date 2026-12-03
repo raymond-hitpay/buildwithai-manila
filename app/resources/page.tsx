@@ -4,6 +4,7 @@ import { PageHead } from "@/components/page-head";
 import { SectionHead } from "@/components/section-head";
 import { Blocks } from "@/components/blocks";
 import { ModuleCard } from "@/components/module-card";
+import { LoginGate } from "@/components/login-gate";
 
 export const metadata: Metadata = {
   title: "Resources · HitPay Build with AI — Manila",
@@ -22,6 +23,7 @@ export default function ResourcesPage() {
       />
 
       <main className="wrap px-4 pb-24 pt-2">
+        <LoginGate>
         {start && (
           <section className="pt-10">
             <SectionHead number={start.number} title={start.title} intro={start.intro} />
@@ -47,6 +49,7 @@ export default function ResourcesPage() {
             <Blocks blocks={sec.blocks} />
           </section>
         ))}
+        </LoginGate>
       </main>
     </>
   );

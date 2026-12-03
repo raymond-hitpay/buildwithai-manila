@@ -4,8 +4,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 /*
  * Browser-only Supabase client for the Showcase.
- * Auth is anonymous sign-in (name only, no email/password) — avoids Supabase's
- * email rate limits for a room full of attendees. Session is persisted in
+ * Auth is Google OAuth (no email sent, so no SMTP rate limit). Older
+ * anonymous sessions still load. Session is persisted in
  * localStorage, keyed to the device/browser.
  */
 

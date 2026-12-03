@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { modules, sectionById } from "@/lib/content";
 import { PageHead } from "@/components/page-head";
 import { Blocks } from "@/components/blocks";
+import { LoginGate } from "@/components/login-gate";
 
 export function generateStaticParams() {
   return modules().map((m) => ({ module: m.id }));
@@ -36,6 +37,7 @@ export default async function ModulePage({
       <PageHead back eyebrow={`Hands-on ${sec.number}`} title={sec.title} intro={sec.intro} />
 
       <main className="wrap px-4 pb-24 pt-8">
+        <LoginGate>
         <Blocks blocks={sec.blocks} />
 
         {next && (
@@ -52,6 +54,7 @@ export default async function ModulePage({
             </span>
           </Link>
         )}
+        </LoginGate>
       </main>
     </>
   );
